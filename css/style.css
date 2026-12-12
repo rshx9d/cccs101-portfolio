@@ -1,16 +1,30 @@
 :root {
-    --color-primary: #1e3a8a;
-    --color-primary-hover: #1e40af;
-    --color-dark: #0f172a;
-    --color-text: #1e293b;
-    --color-muted: #475569;
-    --color-subtle: #64748b;
-    --color-border: #e2e8f0;
-    --color-surface: #ffffff;
-    --color-page: #f8fafc;
-    --color-tint: #eff6ff;
-    --color-focus: #93c5fd;
-    --radius: 8px;
+    /* Primary color: written ONCE here, used everywhere with var() */
+    --color-primary: #F1E69F;
+    --color-primary-hover: #E6D77A;
+
+    /* Text and dark sections */
+    --color-dark: #3B2A1A;
+    --color-text: #3B2A1A;
+    --color-muted: #5C4A38;
+    --color-subtle: #6F5B47;
+
+    /* Surfaces */
+    --color-page: #FFFBEA;
+    --color-surface: #FFFDF3;
+    --color-tint: #F8F1C4;
+    --color-border: #CDBF8A;
+
+    /* Accents (fills and borders only, never small text on light) */
+    --color-accent-green: #A6B13C;
+    --color-accent-pink: #FB9FC5;
+    --color-accent-purple: #AA9FBE;
+
+    /* Links and focus */
+    --color-link: #5F6A1A;
+    --color-focus: #6B4FA0;
+
+    --radius: 16px;
 }
 /* ========================================================================
    CCCS 101: Introduction to Computing
