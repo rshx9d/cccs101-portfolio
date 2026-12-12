@@ -24,20 +24,18 @@
     --color-link: #5F6A1A;
     --color-focus: #6B4FA0;
 
+    /* Fonts: system fonts only, because the project allows ONE external stylesheet */
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+
     --radius: 16px;
+    --radius-hand: 28px 14px 24px 16px / 16px 26px 14px 28px;
 }
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web Development Fundamentals: Tools, HTML5 Semantics, and CSS Layouts
-   Section     : 11. Hands-on Laboratory Exercise 4: Constructing a Multi-Page Semantic Website
-   File        : css/lab4-base.css
-   Description : A copy of the Laboratory Exercise 4 stylesheet. eportfolio-
-                 additions.css loads after it and adds the e-portfolio rules.
-   ======================================================================== */
 
 /* ==========================================================================
-   CCCS 101: CORE DESIGN SYSTEM & STYLESHEET
-   Author: Tiffany Lyn O. Pandes, MSc.
+   CCCS 101 E-PORTFOLIO: style.css
+   Base: the CCCS 101 lesson stylesheets (lab4-base.css + eportfolio-additions.css),
+   merged into one file and re-themed with my own cozy butter-yellow palette.
    ========================================================================== */
 
 /* 1. Universal Box-Sizing & Margin Reset */
@@ -49,55 +47,124 @@
 
 /* 2. Global Document Typography & Colors */
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
-    color: #1e293b;
-    background-color: #f8fafc;
+    color: var(--color-text);
+    background-color: var(--color-page);
+    /* soft polka-dot "paper" texture: decoration only, no text sits on a dark dot */
+    background-image: radial-gradient(var(--color-tint) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    color: var(--color-dark);
+}
+
+a {
+    color: var(--color-link);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--color-dark);
+}
+
+/* Basic text spacing (the reset above removed the browser defaults) */
+main p {
+    margin-bottom: 0.75rem;
+}
+
+main ul,
+main ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive images (without it a wide image overflows its card) */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
 /* 3. Header & Navigation (Flexbox) */
 .site-header {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1.25rem 2rem;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+    background-color: var(--color-primary);
+}
+
+/* scalloped edge under the header: a row of half-circles in the primary color */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+    background-image: radial-gradient(circle at 12px 0, var(--color-primary) 11px, transparent 12px);
+    background-size: 24px 12px;
+    background-repeat: repeat-x;
+    pointer-events: none;
 }
 
 .logo a {
-    font-size: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
     font-weight: 700;
-    color: #1e3a8a;
+    color: var(--color-dark);
     text-decoration: none;
 }
 
 .nav-links {
     display: flex;
     list-style: none;
-    gap: 1.5rem;
+    gap: 0.5rem 1rem;
 }
 
 .nav-links a {
-    color: #475569;
+    display: inline-block;
+    padding: 0.25rem 0.85rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    color: var(--color-dark);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a:focus {
-    color: #1e3a8a;
+    background-color: var(--color-tint);
 }
 
+/* current page: filled pill + border + bold, so it is not shown by color alone */
 .nav-links a.active {
-    color: #1e3a8a;
-    border-bottom: 2px solid #1e3a8a;
-    padding-bottom: 0.25rem;
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-dark);
+    font-weight: 700;
 }
 
 /* 4. Main Container & Layout */
@@ -114,20 +181,22 @@ body {
     text-align: center;
 }
 
+/* highlighter-pen underline behind the page title */
 .hero-section h1 {
+    display: inline-block;
     font-size: 2.25rem;
-    color: #0f172a;
     margin-bottom: 0.75rem;
+    background-image: linear-gradient(transparent 62%, var(--color-primary) 62%);
 }
 
 .subtitle {
     font-size: 1.125rem;
-    color: #64748b;
+    color: var(--color-muted);
     margin-bottom: 1rem;
     font-weight: 500;
 }
 
-/* 5. Flexbox Grid Cards */
+/* 5. Flexbox Grid Cards (sticky-note look: dark border + colored offset shadow) */
 .cards-grid {
     display: flex;
     flex-wrap: wrap;
@@ -137,9 +206,11 @@ body {
 
 .card {
     flex: 1 1 calc(33.333% - 1.5rem);
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    min-width: 0;   /* a long line in <pre> must not stretch the card past a phone screen */
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-dark);
+    border-radius: var(--radius-hand);
+    box-shadow: 5px 5px 0 var(--color-accent-pink);
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
@@ -147,33 +218,47 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.card:nth-child(3n+2) {
+    box-shadow: 5px 5px 0 var(--color-accent-purple);
+}
+
+.card:nth-child(3n+3) {
+    box-shadow: 5px 5px 0 var(--color-accent-green);
+}
+
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    box-shadow: 8px 8px 0 var(--color-dark);
 }
 
 .card h3 {
     font-size: 1.25rem;
-    color: #1e3a8a;
     margin-bottom: 0.75rem;
 }
 
 .card p {
-    color: #475569;
+    color: var(--color-muted);
     margin-bottom: 1.5rem;
     font-size: 0.95rem;
 }
 
 .btn {
     display: inline-block;
-    color: #1e3a8a;
+    align-self: flex-start;
+    padding: 0.45rem 1.1rem;
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    border: 2px solid var(--color-dark);
+    border-radius: 999px;
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
+    transition: background-color 0.2s ease;
 }
 
 .btn:hover {
-    text-decoration: underline;
+    background-color: var(--color-primary-hover);
+    color: var(--color-dark);
 }
 
 /* 6. Section Headings and Project Page Sections (targets of the #anchor links on the home page) */
@@ -181,86 +266,42 @@ body {
     margin-bottom: 2.5rem;
 }
 
-.section-title,
 .project-group > h2 {
     font-size: 1.5rem;
-    color: #0f172a;
     margin-bottom: 1rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 3px dotted var(--color-accent-green);
 }
 
-/* Project cards have no bottom link, so keep their content at the top.
-   (.card uses space-between to pin the home page "Explore" links to the bottom,
-   which would push short text to the bottom of a stretched project card.) */
+/* Project cards have no bottom link, so keep their content at the top. */
 .project-group .card {
     justify-content: flex-start;
 }
 
-/* 7. Semantic Footer */
+/* 7. Semantic Footer (a dark section) */
 .site-footer {
-    background-color: #0f172a;
-    color: #94a3b8;
+    background-color: var(--color-dark);
+    color: var(--color-primary);
     text-align: center;
     padding: 2rem 1.5rem;
     font-size: 0.875rem;
     margin-top: auto;
+    border-top: 4px dashed var(--color-primary);
 }
 
 .site-footer p + p {
     margin-top: 0.5rem;
 }
 
-/* 8. Mobile Viewport Media Query */
-@media (max-width: 768px) {
-    .site-header {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;            /* links drop to a new row if you add more pages later */
-        justify-content: center;
-        gap: 1rem;
-    }
-
-    .card {
-        flex: 1 1 100%;
-    }
-}
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-   Section     : 6. Design Polish: CSS Custom Properties and Visual Consistency
-                 7. Accessibility Audit: Testing Against WCAG 2.2
-                 3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                 5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                 4. Writing Reflective Narratives
-                 6. Design Polish: CSS Custom Properties and Visual Consistency
-   File        : css/eportfolio-additions.css
-   Description : Every CSS block from the e-portfolio lesson, in section
-                 order (0, then 13 to 19). Load it after lab4-base.css. In
-                 your own site these rules go at the end of css/style.css.
-   ======================================================================== */
-
-/* 0. Design Tokens: name each color and size once, then reuse it with var() :*/
-
-
-/* Token example from the lesson: the logo color now comes from var(--color-primary) */
-.logo a {
-    font-size: 1.25rem;
-    font-weight: 700;
+.site-footer a {
     color: var(--color-primary);
-    text-decoration: none;
 }
 
-/* Demo helper (not a lesson block): responsive images, as in section 9 of a finished
-   Lab 4 stylesheet. Without it the flowchart image would overflow its card. */
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+.site-footer a:hover {
+    color: var(--color-accent-pink);
 }
 
-/* 13. Skip Link: hidden above the page until a keyboard user presses Tab */
+/* 8. Skip Link: hidden above the page until a keyboard user presses Tab */
 .skip-link {
     position: absolute;
     top: -4rem;
@@ -268,7 +309,8 @@ img {
     z-index: 10;
     padding: 0.5rem 1rem;
     background-color: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-dark);
+    border: 2px solid var(--color-dark);
     border-radius: var(--radius);
     font-weight: 600;
 }
@@ -277,21 +319,34 @@ img {
     top: 1rem;
 }
 
-/* 14. Visible Keyboard Focus on every link, button, and scrollable table */
+/* 9. Visible Keyboard Focus on every link, button, code block, and scrollable table */
 a:focus-visible,
 button:focus-visible,
+pre:focus-visible,
 .table-wrap:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
 }
 
-/* 15. Artifact Cards: label line, figure, and caption */
-.artifact-meta,
-.card .artifact-meta {
+/* on dark backgrounds the purple outline is too faint, so switch to the primary color */
+.site-footer a:focus-visible,
+.band-dark a:focus-visible,
+pre:focus-visible {
+    outline-color: var(--color-primary);
+}
+
+/* 10. Artifact Cards: label line (sticker tag), figure, and caption */
+.artifact-meta {
+    display: inline-block;
+    align-self: flex-start;
     margin-bottom: 0.75rem;
+    padding: 0.2rem 0.75rem;
+    background-color: var(--color-accent-purple);
+    color: var(--color-dark);
+    border: 2px solid var(--color-dark);
+    border-radius: 12px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--color-primary);
 }
 
 figure {
@@ -308,18 +363,13 @@ figcaption {
     color: var(--color-muted);
 }
 
-/* 16. Pseudocode and Code Blocks */
-/* A flex item never shrinks below its content by default (min-width: auto).
-   Without this rule, a long line inside <pre> stretches the card past the phone screen. */
-.card {
-    min-width: 0;
-}
-
+/* 11. Pseudocode and Code Blocks (dark sections) */
 pre {
     margin-bottom: 1rem;
     padding: 1rem;
     background-color: var(--color-dark);
-    color: #e2e8f0;
+    color: var(--color-page);
+    border: 2px solid var(--color-accent-green);
     border-radius: var(--radius);
     overflow-x: auto;
     font-size: 0.85rem;
@@ -330,7 +380,7 @@ code {
     font-family: Consolas, "Courier New", monospace;
 }
 
-/* 17. Accessible Data Table */
+/* 12. Accessible Data Table */
 /* The wrapper scrolls sideways on narrow screens, so the page itself never does */
 .table-wrap {
     overflow-x: auto;
@@ -359,22 +409,22 @@ td {
 }
 
 thead th {
-    background-color: var(--color-tint);
-    color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-dark);
 }
 
-/* 18. Reflection Blocks and Side Lists */
+/* 13. Reflection Blocks and Side Lists */
 .reflection {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-left: 4px solid var(--color-primary);
-    border-radius: var(--radius);
+    border: 2px solid var(--color-dark);
+    border-left: 10px solid var(--color-accent-pink);
+    border-radius: var(--radius-hand);
+    box-shadow: 5px 5px 0 var(--color-primary-hover);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
 }
 
 .reflection h3 {
-    color: var(--color-primary);
     margin-bottom: 0.5rem;
 }
 
@@ -382,10 +432,125 @@ thead th {
     margin-top: 0.75rem;
 }
 
-/* 19. Respect the "reduce motion" setting of the operating system */
+/* <aside> sidebars look like a dashed "stamp" box */
+aside {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background-color: var(--color-tint);
+    border: 2px dashed var(--color-dark);
+    border-radius: var(--radius-hand);
+}
+
+aside h2,
+aside h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Optional dark section: add class="band-dark" to any <aside> or <section> you want in dark brown */
+.band-dark {
+    background-color: var(--color-dark);
+    color: var(--color-page);
+    border: 2px solid var(--color-dark);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+.band-dark h2,
+.band-dark h3 {
+    color: var(--color-primary);
+}
+
+.band-dark a {
+    color: var(--color-primary);
+}
+
+/* 14. About Page Details */
+.skills-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skills-list li {
+    padding: 0.35rem 1rem;
+    background-color: var(--color-accent-pink);
+    color: var(--color-dark);
+    border: 2px solid var(--color-dark);
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.skills-list li:nth-child(3n+2) {
+    background-color: var(--color-accent-purple);
+}
+
+.skills-list li:nth-child(3n+3) {
+    background-color: var(--color-accent-green);
+}
+
+/* the profile photo as a slightly tilted polaroid */
+.profile-photo img {
+    padding: 0.6rem 0.6rem 2rem;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-dark);
+    box-shadow: 5px 5px 0 var(--color-accent-purple);
+    transform: rotate(-1.5deg);
+}
+
+/* ==========================================================================
+   15. MY OWN STYLES (requirement E8): write these yourself!
+   The lesson code does not include them, and you must be able to explain
+   them in the video. Replace each TODO with your CSS, using YOUR class names
+   from about.html and contact.html and the var(--...) tokens above.
+
+   TODO About page: a Flexbox profile layout.
+       - the parent: display: flex, with a gap
+       - the photo gets a fixed width (for example 220px, or 40%) and does not shrink
+       - the text takes the remaining space (flex: 1)
+       - optional cozy touch: an oval photo with border-radius: 50%
+         and a border: 4px solid var(--color-accent-green)
+
+   TODO Contact page: readable form fields.
+       - label: display: block, a little margin below
+       - input, textarea: width: 100%, padding, a border using var(--color-dark),
+         border-radius: var(--radius), and font: inherit
+       - input:focus, textarea:focus: a clearly visible outline (use var(--color-focus))
+       - the submit button can reuse the same look as .btn
+   ========================================================================== */
+
+/* 16. Mobile Viewport Media Query */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;            /* links drop to a new row */
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+
+    /* TODO (E8): put your phone rules here that stack the About profile layout
+       (the photo above the text) and the Contact form in ONE column. */
+}
+
+/* 17. Respect the "reduce motion" setting of the operating system */
 @media (prefers-reduced-motion: reduce) {
     .card,
-    .nav-links a {
+    .nav-links a,
+    .btn {
         transition: none;
     }
 
