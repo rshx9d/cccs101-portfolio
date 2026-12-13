@@ -4,6 +4,7 @@
 **Section:** BSCS 1B
 **GitHub repository:** https://github.com/rshx9d/cccs101-portfolio
 **Live site:** https://rshx9d.github.io/cccs101-portfolio/
+**Demo Video:** https://youtu.be/Hk9q2jTFPUI
 
 ## Pages
 - index.html: Home page with featured learning areas
