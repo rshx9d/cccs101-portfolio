@@ -253,6 +253,8 @@ img {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
+    font-family: inherit;
+    cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
@@ -501,25 +503,54 @@ aside h3 {
 }
 
 /* ==========================================================================
-   15. MY OWN STYLES (requirement E8): write these yourself!
-   The lesson code does not include them, and you must be able to explain
-   them in the video. Replace each TODO with your CSS, using YOUR class names
-   from about.html and contact.html and the var(--...) tokens above.
-
-   TODO About page: a Flexbox profile layout.
-       - the parent: display: flex, with a gap
-       - the photo gets a fixed width (for example 220px, or 40%) and does not shrink
-       - the text takes the remaining space (flex: 1)
-       - optional cozy touch: an oval photo with border-radius: 50%
-         and a border: 4px solid var(--color-accent-green)
-
-   TODO Contact page: readable form fields.
-       - label: display: block, a little margin below
-       - input, textarea: width: 100%, padding, a border using var(--color-dark),
-         border-radius: var(--radius), and font: inherit
-       - input:focus, textarea:focus: a clearly visible outline (use var(--color-focus))
-       - the submit button can reuse the same look as .btn
+   15. MY OWN STYLES (requirement E8): fill in every ____ yourself.
+   Press Ctrl + F, search for ____ (four underscores), and replace each one
+   with the right value. When the search finds 0 results, you are done.
+   You must be able to explain each line in the video.
    ========================================================================== */
+
+/* About page: Flexbox profile layout (the photo beside the text) */
+.profile {
+    display: ____;            /* the value that turns the parent into a Flexbox container */
+    flex-direction: ____;     /* row = photo on the left, row-reverse = photo on the right */
+    gap: ____;                /* space between photo and text, in rem */
+    align-items: ____;        /* vertical alignment of the two children */
+}
+
+.profile-photo {
+    width: ____;              /* a fixed width for the photo column, in px */
+    flex-shrink: ____;        /* 0 = never squeezed, 1 = may shrink */
+}
+
+.profile-text {
+    flex: ____;               /* 0 = keep its own size, 1 = grow to fill the rest of the row */
+}
+
+/* Contact page: readable form fields (the form has class="contact-form") */
+.contact-form label {
+    display: ____;            /* puts each label on its own line */
+    margin-bottom: ____;      /* a little space below the label */
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: ____;              /* fill the full width of the form */
+    padding: ____;            /* space inside the field, in rem */
+    margin-bottom: ____;      /* space below each field, in rem */
+    border: ____;             /* width, style, and color, using a color token */
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: ____;               /* copy the font of the page instead of the browser default */
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: ____;            /* a clearly visible ring, using the focus color token */
+    outline-offset: 2px;
+}
+
 
 /* 16. Mobile Viewport Media Query */
 @media (max-width: 768px) {
@@ -542,8 +573,15 @@ aside h3 {
         font-size: 1.75rem;
     }
 
-    /* TODO (E8): put your phone rules here that stack the About profile layout
-       (the photo above the text) and the Contact form in ONE column. */
+    /* E8 phone rules: stack the profile in ONE column */
+    .profile {
+        flex-direction: ____;     /* the photo goes above the text */
+    }
+
+    .profile-photo {
+        width: ____;              /* must fit inside a 320px screen, so not a fixed px value */
+        max-width: ____;          /* a limit, so the photo does not get huge on a tablet */
+    }
 }
 
 /* 17. Respect the "reduce motion" setting of the operating system */
