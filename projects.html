@@ -195,26 +195,26 @@ END</code></pre>
     PROMPT "Is the account holder a senior citizen? (TRUE/FALSE): "
     INPUT is_senior
 
-    SET base_fee <- 120.00
-    SET surcharge <- 35.00
+    SET base_fee &lt;- 120.00
+    SET surcharge &lt;- 35.00
 
-    IF consumption <= 10 THEN
-        SET volumetric_charge <- 0.00
-    ELSE IF consumption <= 20 THEN
-        SET volumetric_charge <- (consumption - 10) * 18.50
-    ELSE IF consumption <= 35 THEN
-        SET volumetric_charge <- (10 * 18.50) + ((consumption - 20) * 24.00)
+    IF consumption &lt;= 10 THEN
+        SET volumetric_charge &lt;- 0.00
+    ELSE IF consumption &lt;= 20 THEN
+        SET volumetric_charge &lt;- (consumption - 10) * 18.50
+    ELSE IF consumption &lt;= 35 THEN
+        SET volumetric_charge &lt;- (10 * 18.50) + ((consumption - 20) * 24.00)
     ELSE
-        SET volumetric_charge <- (10 * 18.50) + (15 * 24.00) + ((consumption - 35) * 32.00)
+        SET volumetric_charge &lt;- (10 * 18.50) + (15 * 24.00) + ((consumption - 35) * 32.00)
     ENDIF
 
-    SET consumption_bill <- base_fee + volumetric_charge
+    SET consumption_bill &lt;- base_fee + volumetric_charge
 
     IF is_senior == TRUE THEN
-        SET consumption_bill <- consumption_bill * (1 - 0.05)
+        SET consumption_bill &lt;- consumption_bill * (1 - 0.05)
     ENDIF
 
-    SET total_bill <- consumption_bill + surcharge
+    SET total_bill &lt;- consumption_bill + surcharge
 
     DISPLAY "Total Bill: PHP ", total_bill
 END</code></pre>
@@ -252,22 +252,22 @@ END</code></pre>
     PROMPT "Has the student committed a disciplinary violation? (TRUE/FALSE): "
     INPUT has_violation
 
-    IF (gwa > 3.00) OR (failing_count > 0) THEN
-        SET academic_standing <- "DISQUALIFIED / NON-GRADUATING"
+    IF (gwa &gt; 3.00) OR (failing_count &gt; 0) THEN
+        SET academic_standing &lt;- "DISQUALIFIED / NON-GRADUATING"
     ELSE
         IF has_violation == TRUE THEN
-            SET academic_standing <- "REGULAR GRADUATION (Disqualified from Latin Honors due to violation)"
+            SET academic_standing &lt;- "REGULAR GRADUATION (Disqualified from Latin Honors due to violation)"
         ELSE
-            IF (gwa >= 1.00) AND (gwa <= 1.20) THEN
-                SET academic_standing <- "SUMMA CUM LAUDE"
-            ELSE IF (gwa >= 1.21) AND (gwa <= 1.45) THEN
-                SET academic_standing <- "MAGNA CUM LAUDE"
-            ELSE IF (gwa >= 1.46) AND (gwa <= 1.75) THEN
-                SET academic_standing <- "CUM LAUDE"
-            ELSE IF (gwa >= 1.76) AND (gwa <= 2.00) THEN
-                SET academic_standing <- "ACADEMIC DISTINCTION (No Latin Honors)"
+            IF (gwa &gt;= 1.00) AND (gwa &lt;= 1.20) THEN
+                SET academic_standing &lt;- "SUMMA CUM LAUDE"
+            ELSE IF (gwa &gt;= 1.21) AND (gwa &lt;= 1.45) THEN
+                SET academic_standing &lt;- "MAGNA CUM LAUDE"
+            ELSE IF (gwa &gt;= 1.46) AND (gwa &lt;= 1.75) THEN
+                SET academic_standing &lt;- "CUM LAUDE"
+            ELSE IF (gwa &gt;= 1.76) AND (gwa &lt;= 2.00) THEN
+                SET academic_standing &lt;- "ACADEMIC DISTINCTION (No Latin Honors)"
             ELSE
-                SET academic_standing <- "REGULAR GRADUATION"
+                SET academic_standing &lt;- "REGULAR GRADUATION"
             ENDIF
         ENDIF
     ENDIF
