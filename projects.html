@@ -2,165 +2,324 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!--
-        CCCS 101: Introduction to Computing
-        Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-        Section     : 2. Information Architecture: Planning the Six-Page Site
-                      3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                      4. Writing Reflective Narratives
-                      5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                      7. Accessibility Audit: Testing Against WCAG 2.2
-        File        : index.html
-        Description : One page that combines every HTML example from the e-portfolio
-                      lesson: skip link, six-link navigation, artifact cards with a
-                      figure and pseudocode, a reflection, a domain card, an
-                      accessible table, and a sources list.
-        Note        : Press Tab once after the page loads to see the skip link. The
-                      six navigation links point to the pages of your own
-                      e-portfolio, so they show Not Found here.
-        How to open : double-click the file, or right-click it in VS Code and
-                      choose Open with Live Server.
-    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
-    <link rel="stylesheet" href="css/lab4-base.css">
-    <link rel="stylesheet" href="css/eportfolio-additions.css">
+    <title>Projects | CCCS 101 E-Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- ===== Lesson code starts here ===== -->
+
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<!-- ===== Lesson code ends here ===== -->
 
 <header class="site-header">
     <div class="logo">
         <a href="index.html">CCCS 101 Portfolio</a>
     </div>
-<!-- ===== Lesson code starts here ===== -->
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
-<!-- ===== Lesson code ends here ===== -->
+
+    <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+            <li><a href="domains.html">Domains</a></li>
+            <li><a href="reflections.html">Reflections</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
 </header>
 
-<!-- ===== Lesson code starts here ===== -->
 <main id="main-content" class="container">
-<!-- ===== Lesson code ends here ===== -->
+
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>Projects</h1>
+        <p class="subtitle">Curated coursework artifacts across computational thinking, systems, and networking</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="computational-thinking">
+        <h2>Computational Thinking</h2>
         <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
+            <article class="card">
+                <h3>Org Dues Collection Tracker: Flowchart</h3>
+                <p class="artifact-meta">Final Project in Fundamentals of Programming | Flowchart | Skills: input and output, selection, repetition</p>
+                <figure>
+                    <img src="assets/images/dues-tracker-flowchart.webp" alt="Flowchart that starts with the member's payment, checks the amount, records it, and loops back to the menu until the user exits" width="1000" height="600">
+                    <figcaption>How my dues tracker goes from startup to saving and exit.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I made a flowchart of my Org Dues Collection Tracker. It shows how the program loads payments, repeats the menu, and saves the data before closing.</p>
+                <p><strong>What I learned:</strong> I learned that every menu choice, even an invalid one, needs a path back to the menu, and the loop needs one clear way to exit.</p>
+            </article>
+
+            <article class="card">
+                <h3>Org Dues Collection Tracker: Pseudocode</h3>
+                <p class="artifact-meta">Final Project in Fundamentals of Programming | Pseudocode | Skills: input and output, selection, repetition</p>
+                <pre tabindex="0"><code>START
+FUNCTION main
+    show the banner
+    payments = load_payments()
+    write START to the activity log
+    TRY
+        REPEAT
+            show the status and the menu
+            choice = ask for a menu number
+            IF choice is 0 THEN
+                stop repeating
+            ELSE IF choice is in MENU THEN
+                run the function linked to that choice, giving it payments
+            ELSE
+                show "Invalid choice"
+            END IF
+        END REPEAT
+    ON Ctrl+C or end of input
+        show "Input stopped. Saving your data before closing."
+    END TRY
+    IF save_payments(payments) worked THEN
+        show "Saved ... Goodbye!"
+        write EXIT to the activity log
+    END IF
+END FUNCTION
+
+FUNCTION add_payment(payments)
+    REPEAT
+        receipt_no = ask until the text matches OR-### (changed to uppercase)
+        IF receipt_no is already in payments THEN
+            show "That receipt no. already exists"
+        ELSE
+            stop repeating
+        END IF
+    END REPEAT
+    name = ask until the text matches the name pattern (then capitalize each word)
+    payment_type = ask until the answer is one of the allowed types
+    amount = ask until the answer is a number of at least 0.01
+    date = ask until the answer matches YYYY-MM-DD AND is a real date
+    payments[receipt_no] = {name, payment_type, amount, date}
+    show "Added ..."
+    write ADD to the activity log
+END FUNCTION
+
+FUNCTION save_payments(payments)
+    TRY
+        open the CSV file for writing
+        write the header row
+        FOR each receipt_no and payment in payments
+            write one row with the amount shown to 2 decimal places
+        END FOR
+    ON file error
+        show an error message
+        RETURN False
+    END TRY
+    RETURN True
+END FUNCTION
+
+FUNCTION search_payments(payments)
+    keyword = ask for text, in lowercase
+    results = every payment whose name, type, or receipt no. contains the keyword
+    show the results in the table (or "No payments to show.")
+END FUNCTION
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+                <p><strong>What I did:</strong> I wrote pseudocode for the main loop of my Org Dues Collection Tracker. It lists the steps from loading the payments to saving them on exit.</p>
+                <p><strong>What I learned:</strong> I learned that writing the steps in plain language first makes the loop and its conditions easier to check before reading the actual code.</p>
+            </article>
+
+            <article class="card">
+                <h3>Bicol River Telemetered Flood Alert &amp; Siren Escalation: Flowchart</h3>
+                <p class="artifact-meta">Learning Task 2 | Flowchart | Skills: input and output, threshold selection, escalation logic</p>
+                <figure>
+                    <img src="assets/images/flood-alert-flowchart.webp" alt="Flowchart of flood monitoring, water-level alerts, and siren escalation." width="1000" height="600">
+                    <figcaption>Flowchart illustrating the 12-hour flood monitoring process, including water-level classification, warning alerts, and siren escalation.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I created a flowchart for a flood monitoring system that checks water-level readings every hour for 12 hours. I organized the conditions to determine the corresponding warning status and included the steps for tracking the highest water level and total critical hours.</p>
+                <p><strong>What I learned:</strong> I learned how loops and conditional statements can work together to process repeated inputs and respond to different conditions. I also realized how important it is to arrange the decision-making steps properly so the program produces the correct results.</p>
+            </article>
+
+            <article class="card">
+                <h3>Bicol River Telemetered Flood Alert &amp; Siren Escalation: Pseudocode</h3>
+                <p class="artifact-meta">Learning Task 2 | Pseudocode | Skills: selection, threshold comparison, alert escalation</p>
+                <pre tabindex="0"><code>START
+    SET peak_level &lt;- 0.00
+    SET total_level &lt;- 0.00
+    SET critical_hours &lt;- 0
+
+    FOR t &lt;- 1 TO 12 DO
+        PROMPT "Enter water level reading for hour ", t, ": "
+        INPUT H
+
+        IF H &lt; 3.0 THEN
+            DISPLAY "STATUS: NORMAL (Green Light)"
+        ELSE IF H &lt; 5.0 THEN
+            DISPLAY "STATUS: ALERT (Yellow Light)"
+            DISPLAY "Hourly rise rate logged"
+        ELSE IF H &lt; 7.0 THEN
+            DISPLAY "STATUS: PRE-EVACUATION (Orange Light)"
+            DISPLAY "Pulsed warning siren activated"
+        ELSE
+            DISPLAY "STATUS: CRITICAL EVACUATION (Red Light)"
+            DISPLAY "Continuous siren triggered; SMS broadcast sent"
+            SET critical_hours &lt;- critical_hours + 1
+        ENDIF
+
+        IF H &gt; peak_level THEN
+            SET peak_level &lt;- H
+        ENDIF
+
+        SET total_level &lt;- total_level + H
+    ENDFOR
+
+    SET average_level &lt;- total_level / 12
+
+    DISPLAY "Peak Water Level: ", peak_level
+    DISPLAY "Average Water Level: ", average_level
+    DISPLAY "Total Hours in Critical Status: ", critical_hours
+END</code></pre>
+                <p><strong>What I did:</strong> I wrote the pseudocode for the flood monitoring system using a FOR loop to process 12 hourly water-level readings. I added conditional statements to identify the flood status and included calculations for the peak and average water levels.</p>
+                <p><strong>What I learned:</strong> I learned how loops, conditions, and variables work together to process information and produce results. I also understood how keeping track of values while a program runs can help generate a useful summary at the end.</p>
+            </article>
+
+            <article class="card">
+                <h3>Municipal Smart Water Tariff Billing System: Flowchart</h3>
+                <p class="artifact-meta">Learning Task 2 | Flowchart | Skills: input and output, selection, computation</p>
+                <figure>
+                    <img src="assets/images/water-billing-flowchart.webp" alt="Flowchart illustrating water consumption billing, discount eligibility, and total bill calculation." width="1000" height="600">
+                    <figcaption>Flowchart illustrating the water billing process, from entering monthly consumption and checking discount eligibility to calculating the final bill.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I created a flowchart that follows the steps in calculating a customer's monthly water bill. I included the different consumption ranges, the senior citizen discount, and the additional charges before displaying the total amount.</p>
+                <p><strong>What I learned:</strong> I learned how conditional statements can be used to handle different billing rates and determine whether a discount applies. I also became more familiar with organizing calculations into a clear sequence of steps.</p>
+            </article>
+
+            <article class="card">
+                <h3>Municipal Smart Water Tariff Billing System: Pseudocode</h3>
+                <p class="artifact-meta">Learning Task 2 | Pseudocode | Skills: input and output, selection, computation</p>
+                <pre tabindex="0"><code>START
+    PROMPT "Enter monthly water consumption (m3): "
+    INPUT consumption
+
+    PROMPT "Is the account holder a senior citizen? (TRUE/FALSE): "
+    INPUT is_senior
+
+    SET base_fee <- 120.00
+    SET surcharge <- 35.00
+
+    IF consumption <= 10 THEN
+        SET volumetric_charge <- 0.00
+    ELSE IF consumption <= 20 THEN
+        SET volumetric_charge <- (consumption - 10) * 18.50
+    ELSE IF consumption <= 35 THEN
+        SET volumetric_charge <- (10 * 18.50) + ((consumption - 20) * 24.00)
+    ELSE
+        SET volumetric_charge <- (10 * 18.50) + (15 * 24.00) + ((consumption - 35) * 32.00)
+    ENDIF
+
+    SET consumption_bill <- base_fee + volumetric_charge
+
+    IF is_senior == TRUE THEN
+        SET consumption_bill <- consumption_bill * (1 - 0.05)
+    ENDIF
+
+    SET total_bill <- consumption_bill + surcharge
+
+    DISPLAY "Total Bill: PHP ", total_bill
+END</code></pre>
+                <p><strong>What I did:</strong> I wrote the pseudocode for the water billing system by arranging the inputs, billing conditions, and calculations in order. I included the different water consumption rates, senior citizen discount, and additional charges to determine the final bill.</p>
+                <p><strong>What I learned:</strong> I learned how to translate a problem into step-by-step instructions using pseudocode. I also understood how input, output, and conditional statements are used together to perform calculations.</p>
+            </article>
+
+            <article class="card">
+                <h3>CSPC Academic Standing and Latin Honors Eligibility Checker: Flowchart</h3>
+                <p class="artifact-meta">Learning Task 2 | Flowchart | Skills: selection, compound conditions, decision logic</p>
+                <figure>
+                    <img src="assets/images/latin-honors-flowchart.webp" alt="Flowchart showing the steps for checking a student's academic standing and Latin Honors eligibility based on GWA, failing grades, and disciplinary violations." width="1000" height="600">
+                    <figcaption>This flowchart illustrates the step-by-step process of determining a student's academic standing and eligibility for Latin Honors based on GWA, failing grades, and disciplinary violations.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I created a flowchart that uses decision-making steps to determine whether a student qualifies for Latin Honors or regular graduation. I organized the conditions based on the student's GWA, failing grades, and disciplinary record.</p>
+                <p><strong>What I learned:</strong> I learned that flowcharts make complicated decisions easier to understand by organizing conditions into clear steps. I also learned how important selection statements and logical operators are in determining the correct academic classification.</p>
+            </article>
+
+            <article class="card">
+                <h3>CSPC Academic Standing and Latin Honors Eligibility Checker: Pseudocode</h3>
+                <p class="artifact-meta">Learning Task 2 | Pseudocode | Skills: selection, compound conditions, decision logic</p>
+                <pre tabindex="0"><code>START
+    PROMPT "Enter student name: "
+    INPUT student_name
+
+    PROMPT "Enter GWA: "
+    INPUT gwa
+
+    PROMPT "Enter total credit units: "
+    INPUT total_units
+
+    PROMPT "Enter number of failing grades: "
+    INPUT failing_count
+
+    PROMPT "Has the student committed a disciplinary violation? (TRUE/FALSE): "
+    INPUT has_violation
+
+    IF (gwa > 3.00) OR (failing_count > 0) THEN
+        SET academic_standing <- "DISQUALIFIED / NON-GRADUATING"
+    ELSE
+        IF has_violation == TRUE THEN
+            SET academic_standing <- "REGULAR GRADUATION (Disqualified from Latin Honors due to violation)"
+        ELSE
+            IF (gwa >= 1.00) AND (gwa <= 1.20) THEN
+                SET academic_standing <- "SUMMA CUM LAUDE"
+            ELSE IF (gwa >= 1.21) AND (gwa <= 1.45) THEN
+                SET academic_standing <- "MAGNA CUM LAUDE"
+            ELSE IF (gwa >= 1.46) AND (gwa <= 1.75) THEN
+                SET academic_standing <- "CUM LAUDE"
+            ELSE IF (gwa >= 1.76) AND (gwa <= 2.00) THEN
+                SET academic_standing <- "ACADEMIC DISTINCTION (No Latin Honors)"
+            ELSE
+                SET academic_standing <- "REGULAR GRADUATION"
+            ENDIF
+        ENDIF
+    ENDIF
+
+    DISPLAY student_name, academic_standing
+END</code></pre>
+                <p><strong>What I did:</strong> I created a pseudocode and flowchart that determine a student's academic standing and eligibility for Latin Honors. I used different conditions based on the student's GWA, failing grades, and disciplinary violations.</p>
+                <p><strong>What I learned:</strong> I learned how to use IF-ELSE statements and logical operators to make decisions in a program. I also learned that organizing conditions step by step helps produce accurate results.</p>
+            </article>
+
+            <article class="card">
+                <h3>Computational Thinking Portfolio and Task Compilation</h3>
+                <p class="artifact-meta">Midterm Project in Introduction to Computing | Compiled document | Skills: documentation, organizing work</p>
+                <figure>
+                    <img src="assets/images/compilation-cover.webp" alt="Cover page of the compiled Computational Thinking Portfolio for Introduction to Computing (CCCS 101)" width="1000" height="1000">
+                    <figcaption>The cover page of my compiled Computational Thinking Portfolio containing my completed midterm activities and tasks.</figcaption>
+                </figure>
+                <p><a href="assets/files/compilation.pdf" target="_blank" rel="noopener noreferrer">Open the full compiled PDF</a></p>
+                <p><strong>What I did:</strong> I compiled and organized all my completed activities and tasks into one document. I arranged the contents properly to create a complete and organized portfolio.</p>
+                <p><strong>What I learned:</strong> I learned the importance of organizing, compiling, and documenting my activities properly. I also improved my skills in preparing and presenting academic work.</p>
+            </article>
+
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<!-- ===== Lesson code starts here ===== -->
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
+    <section class="project-group" id="systems-cli">
+        <h2>Systems and Command Line</h2>
         <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+
+            <article class="card">
+                <h3>Org Dues Collection Tracker: Command-Line Program</h3>
+                <p class="artifact-meta">Final Project in Fundamentals of Programming | Python command-line program | Skills: terminal input and output, file handling, modular code</p>
+                <figure>
+                    <img src="assets/images/dues-tracker-terminal.webp" alt="Screenshot of the Org Dues Collection Tracker Python command-line program displaying its main menu and payment management options." width="1000" height="450">
+                    <figcaption>The main menu of my Org Dues Collection Tracker, showing the available options for managing and monitoring organization payments.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I created a Python command-line program that allows users to manage organization dues payments. It includes options to add, view, search, update, and delete payment records, as well as generate a collection report.</p>
+                <p><strong>What I learned:</strong> I learned how to use Python functions, terminal input and output, and file handling to create a simple payment tracking system. I also learned how to organize code into modules and manage records efficiently.</p>
+            </article>
+
         </div>
-<!-- ===== Lesson code starts here ===== -->
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<!-- ===== Lesson code ends here ===== -->
     </section>
 
-<!-- ===== Lesson code starts here ===== -->
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
-<!-- ===== Lesson code ends here ===== -->
+    <section class="project-group" id="networking-security">
+        <h2>Networking and Security</h2>
+        <p>No networking or security artifact is included in this portfolio yet.</p>
+    </section>
+
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    <p>&copy; 2026 Shanine D. Romero | BSCS 1B | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
 </footer>
 </body>
 </html>
