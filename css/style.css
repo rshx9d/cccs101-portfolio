@@ -24,19 +24,13 @@
     --color-link: #5F6A1A;
     --color-focus: #6B4FA0;
 
-    /* Fonts: system fonts only, because the project allows ONE external stylesheet */
+    /* Fonts: system fonts only */
     --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-heading: Georgia, "Times New Roman", serif;
 
     --radius: 16px;
     --radius-hand: 28px 14px 24px 16px / 16px 26px 14px 28px;
 }
-
-/* ==========================================================================
-   CCCS 101 E-PORTFOLIO: style.css
-   Base: the CCCS 101 lesson stylesheets (lab4-base.css + eportfolio-additions.css),
-   merged into one file and re-themed with my own cozy butter-yellow palette.
-   ========================================================================== */
 
 /* 1. Universal Box-Sizing & Margin Reset */
 *, *::before, *::after {
@@ -449,7 +443,6 @@ aside h3 {
     margin-bottom: 0.5rem;
 }
 
-/* Optional dark section: add class="band-dark" to any <aside> or <section> you want in dark brown */
 .band-dark {
     background-color: var(--color-dark);
     color: var(--color-page);
@@ -502,19 +495,12 @@ aside h3 {
     transform: rotate(-1.5deg);
 }
 
-/* ==========================================================================
-   15. MY OWN STYLES (requirement E8): fill in every ____ yourself.
-   Press Ctrl + F, search for ____ (four underscores), and replace each one
-   with the right value. When the search finds 0 results, you are done.
-   You must be able to explain each line in the video.
-   ========================================================================== */
-
 /* About page: Flexbox profile layout (the photo beside the text) */
 .profile {
     display: flex;            /* the value that turns the parent into a Flexbox container */
     flex-direction: row-reverse;     /* row = photo on the left, row-reverse = photo on the right */
     gap: 2rem;                /* space between photo and text, in rem */
-    align-items: center;        /* vertical alignment of the two children */
+    align-items: center;        /* vertical alignment */
 }
 
 .profile-photo {
