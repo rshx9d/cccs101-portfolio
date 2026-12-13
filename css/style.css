@@ -511,43 +511,43 @@ aside h3 {
 
 /* About page: Flexbox profile layout (the photo beside the text) */
 .profile {
-    display: ____;            /* the value that turns the parent into a Flexbox container */
-    flex-direction: ____;     /* row = photo on the left, row-reverse = photo on the right */
-    gap: ____;                /* space between photo and text, in rem */
-    align-items: ____;        /* vertical alignment of the two children */
+    display: flex;            /* the value that turns the parent into a Flexbox container */
+    flex-direction: row-reverse;     /* row = photo on the left, row-reverse = photo on the right */
+    gap: 2rem;                /* space between photo and text, in rem */
+    align-items: center;        /* vertical alignment of the two children */
 }
 
 .profile-photo {
-    width: ____;              /* a fixed width for the photo column, in px */
-    flex-shrink: ____;        /* 0 = never squeezed, 1 = may shrink */
+    width: 280px;              /* a fixed width for the photo column, in px */
+    flex-shrink: 0;        /* 0 = never squeezed, 1 = may shrink */
 }
 
 .profile-text {
-    flex: ____;               /* 0 = keep its own size, 1 = grow to fill the rest of the row */
+    flex: 1;               /* 0 = keep its own size, 1 = grow to fill the rest of the row */
 }
 
 /* Contact page: readable form fields (the form has class="contact-form") */
 .contact-form label {
-    display: ____;            /* puts each label on its own line */
-    margin-bottom: ____;      /* a little space below the label */
+    display: block;            /* puts each label on its own line */
+    margin-bottom: 0.35rem;      /* a little space below the label */
     font-weight: 600;
 }
 
 .contact-form input,
 .contact-form textarea {
-    width: ____;              /* fill the full width of the form */
-    padding: ____;            /* space inside the field, in rem */
-    margin-bottom: ____;      /* space below each field, in rem */
-    border: ____;             /* width, style, and color, using a color token */
+    width: 100%;              /* fill the full width of the form */
+    padding: 0.75rem;            /* space inside the field, in rem */
+    margin-bottom: 1rem;      /* space below each field, in rem */
+    border: 2px solid var(--color-dark);             /* width, style, and color, using a color token */
     border-radius: var(--radius);
     background-color: var(--color-surface);
     color: var(--color-text);
-    font: ____;               /* copy the font of the page instead of the browser default */
+    font: inherit;               /* copy the font of the page instead of the browser default */
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    outline: ____;            /* a clearly visible ring, using the focus color token */
+    outline: 3px solid var(--color-focus);            /* a clearly visible ring, using the focus color token */
     outline-offset: 2px;
 }
 
@@ -575,12 +575,12 @@ aside h3 {
 
     /* E8 phone rules: stack the profile in ONE column */
     .profile {
-        flex-direction: ____;     /* the photo goes above the text */
+        flex-direction: column;     /* the photo goes above the text */
     }
 
     .profile-photo {
-        width: ____;              /* must fit inside a 320px screen, so not a fixed px value */
-        max-width: ____;          /* a limit, so the photo does not get huge on a tablet */
+        width: 100%;              /* must fit inside a 320px screen, so not a fixed px value */
+        max-width: 280px;          /* a limit, so the photo does not get huge on a tablet */
     }
 }
 
